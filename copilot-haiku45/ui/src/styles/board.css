@@ -1,0 +1,85 @@
+.board {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  grid-template-rows: repeat(8, 1fr);
+  gap: 0;
+  width: 500px;
+  height: 500px;
+  border: 3px solid #333;
+  background: #222;
+  margin-bottom: 30px;
+}
+
+.square {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  position: relative;
+  transition: all 0.2s ease;
+}
+
+.square.non-playable {
+  background: #fff;
+  cursor: default;
+}
+
+.square.playable {
+  background: #daa520;
+}
+
+.square.playable:hover {
+  background: #f0d060;
+}
+
+.square.selected {
+  background: #90ee90;
+  box-shadow: inset 0 0 10px rgba(0, 255, 0, 0.5);
+}
+
+.square.legal-move {
+  background: #87ceeb;
+}
+
+.legal-indicator {
+  width: 20px;
+  height: 20px;
+  background: radial-gradient(circle, rgba(0, 100, 200, 0.8), transparent);
+  border-radius: 50%;
+  position: absolute;
+}
+
+.piece {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 24px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+  user-select: none;
+  cursor: grab;
+  transition: transform 0.2s ease;
+}
+
+.piece:hover {
+  transform: scale(1.05);
+}
+
+.piece.player-0 {
+  background: linear-gradient(135deg, #ff6b6b, #ff8e8e);
+  color: white;
+  border: 3px solid #cc0000;
+}
+
+.piece.player-1 {
+  background: linear-gradient(135deg, #4ecdc4, #44b3aa);
+  color: white;
+  border: 3px solid #008080;
+}
+
+.piece.king {
+  font-weight: bold;
+  box-shadow: 0 0 15px rgba(255, 215, 0, 0.6), 0 4px 8px rgba(0, 0, 0, 0.3);
+}

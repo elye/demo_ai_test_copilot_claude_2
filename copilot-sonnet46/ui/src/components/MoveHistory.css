@@ -1,0 +1,33 @@
+.history {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  height: 560px;
+}
+
+.history h3 {
+  font-size: 0.9rem;
+  color: #aaa;
+}
+
+.history-list {
+  flex: 1;
+  overflow-y: auto;
+  background: #2d2d44;
+  border-radius: 8px;
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.history-item {
+  font-size: 0.75rem;
+  padding: 3px 6px;
+  border-radius: 4px;
+  font-family: monospace;
+}
+
+.red-move { background: rgba(231, 76, 60, 0.2); color: #ff9999; }
+.black-move { background: rgba(100, 100, 100, 0.2); color: #ccc; }
+.empty { color: #666; font-size: 0.8rem; }

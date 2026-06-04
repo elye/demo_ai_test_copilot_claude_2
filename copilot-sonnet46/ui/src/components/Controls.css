@@ -1,0 +1,44 @@
+.controls {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.btn-row {
+  display: flex;
+  gap: 8px;
+}
+
+.btn {
+  flex: 1;
+  padding: 8px 12px;
+  border: none;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.btn:disabled { opacity: 0.4; cursor: not-allowed; }
+.btn.play { background: #27ae60; color: white; }
+.btn.play:hover:not(:disabled) { background: #2ecc71; }
+.btn.pause { background: #e67e22; color: white; }
+.btn.pause:hover { background: #f39c12; }
+.btn.step { background: #2980b9; color: white; }
+.btn.step:hover:not(:disabled) { background: #3498db; }
+.btn.reset { background: #7f8c8d; color: white; width: 100%; }
+.btn.reset:hover { background: #95a5a6; }
+
+.speed-control {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.8rem;
+  color: #aaa;
+}
+
+.speed-control input {
+  width: 100%;
+  accent-color: #3498db;
+}

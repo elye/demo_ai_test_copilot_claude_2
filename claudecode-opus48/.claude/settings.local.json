@@ -1,0 +1,18 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(grep -E 'vitest|tsx|vite$')",
+      "Bash(node_modules/.bin/vitest run *)",
+      "Bash(node_modules/.bin/tsx *)",
+      "Bash(node_modules/.bin/tsc --noEmit)",
+      "Bash(node_modules/.bin/tsx -e \"import {MCTSStrategy} from './engine/strategies/mcts.ts'; import {createInitialState} from './engine/board.ts'; const t=Date.now\\(\\); new MCTSStrategy\\(1000,1\\).chooseMove\\(createInitialState\\(\\)\\); console.log\\('1000 sims:', Date.now\\(\\)-t, 'ms'\\);\")",
+      "Bash(echo \"TSC_EXIT=$?\")",
+      "Bash(node_modules/.bin/vite build *)",
+      "Bash(echo \"exit=$?\")",
+      "Bash(npm install *)",
+      "Bash(echo \"EXIT:$?\")",
+      "Bash(npm run *)",
+      "Bash(echo \"BUILD_EXIT:$?\")"
+    ]
+  }
+}

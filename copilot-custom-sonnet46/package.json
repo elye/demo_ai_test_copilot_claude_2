@@ -1,0 +1,18 @@
+{
+  "name": "checkers-ai",
+  "version": "1.0.0",
+  "description": "Checkers AI — 6 strategies, web UI, tournament mode",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "cd ui && npm run dev",
+    "test": "cd engine && npx vitest run",
+    "tournament": "npx tsx engine/tournament.ts",
+    "build": "cd ui && npm run build"
+  },
+  "devDependencies": {
+    "tsx": "^4.19.2",
+    "typescript": "^5.8.3",
+    "vitest": "^3.2.3"
+  }
+}
