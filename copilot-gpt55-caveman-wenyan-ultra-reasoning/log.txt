@@ -1,0 +1,154 @@
+Optimized tool selection先察 workspace，定骨架與工具。再建 TS engine、tests、Vite UI、scripts。
+
+Read [](file:///Users/owner/Development/personal/demo_ai_test_copilot_claude_2/copilot-gpt55-caveman-wenyan-ultra-reasoning)
+
+Read skill [project-setup-info-local](file:///Applications/Visual%20Studio%20Code.app/Contents/Resources/app/extensions/copilot/assets/prompts/skills/project-setup-info-local/SKILL.md?vscodeLinkType%3Dskill)
+
+根淨，僅 skill lock。今造 root TS/Vite 專案：engine 可測、UI 可跑、tournament 可執。
+
+Created 6 todos
+
+骨架先落：package、TS config、Vitest、Vite 入口。其後 engine 與 UI 同用一套 rules，避免兩套棋理相違。
+
+Created [](file:///Users/owner/Development/personal/demo_ai_test_copilot_claude_2/copilot-gpt55-caveman-wenyan-ultra-reasoning/package.json)
+
+Created [](file:///Users/owner/Development/personal/demo_ai_test_copilot_claude_2/copilot-gpt55-caveman-wenyan-ultra-reasoning/tsconfig.json)
+
+Created [](file:///Users/owner/Development/personal/demo_ai_test_copilot_claude_2/copilot-gpt55-caveman-wenyan-ultra-reasoning/vite.config.ts)
+
+Created [](file:///Users/owner/Development/personal/demo_ai_test_copilot_claude_2/copilot-gpt55-caveman-wenyan-ultra-reasoning/ui/index.html)
+
+配置成。續造 engine：board、move gen、multi-jump、kinging、strategy contract、game loop。
+
+Starting: *Build engine core* (2/6)
+
+今寫規則核心。重點：強制吃子、遞歸多跳、成王即止跳、無招負。
+
+Created [](file:///Users/owner/Development/personal/demo_ai_test_copilot_claude_2/copilot-gpt55-caveman-wenyan-ultra-reasoning/engine/types.ts)
+
+Created [](file:///Users/owner/Development/personal/demo_ai_test_copilot_claude_2/copilot-gpt55-caveman-wenyan-ultra-reasoning/engine/game.ts)
+
+核心已成。續下六策，每策獨檔、自帶評估函式；搜索只借 public game API。
+
+Starting: *Add six strategies* (3/6)
+
+寫策略群。Minimax 深 4、AlphaBeta 深 6、MCTS 每步 1000 模擬、Iterative 有 2s time cap 與 transposition table。
+
+Created [](file:///Users/owner/Development/personal/demo_ai_test_copilot_claude_2/copilot-gpt55-caveman-wenyan-ultra-reasoning/engine/strategies/random.ts)
+
+Created [](file:///Users/owner/Development/personal/demo_ai_test_copilot_claude_2/copilot-gpt55-caveman-wenyan-ultra-reasoning/engine/strategies/heuristic.ts)
+
+Created [](file:///Users/owner/Development/personal/demo_ai_test_copilot_claude_2/copilot-gpt55-caveman-wenyan-ultra-reasoning/engine/strategies/minimax.ts)
+
+Created [](file:///Users/owner/Development/personal/demo_ai_test_copilot_claude_2/copilot-gpt55-caveman-wenyan-ultra-reasoning/engine/strategies/alphaBeta.ts)
+
+四策落。補 MCTS 與 iterative deepening，並匯出 strategy registry 供 UI/tournament 共用。
+
+Created [](file:///Users/owner/Development/personal/demo_ai_test_copilot_claude_2/copilot-gpt55-caveman-wenyan-ultra-reasoning/engine/strategies/mcts.ts)
+
+Created [](file:///Users/owner/Development/personal/demo_ai_test_copilot_claude_2/copilot-gpt55-caveman-wenyan-ultra-reasoning/engine/strategies/iterativeDeepening.ts)
+
+Created [](file:///Users/owner/Development/personal/demo_ai_test_copilot_claude_2/copilot-gpt55-caveman-wenyan-ultra-reasoning/engine/strategies/index.ts)
+
+策略群齊。補 round-robin tournament：每組十局，先手互換，輸出 wins/losses/draws/win rate。
+
+Created [](file:///Users/owner/Development/personal/demo_ai_test_copilot_claude_2/copilot-gpt55-caveman-wenyan-ultra-reasoning/engine/tournament.ts)
+
+測試將用小棋局，快驗三事：Strategy contract、所回 move 屬 legal、forced jump/endgame 不崩。
+
+Created [](file:///Users/owner/Development/personal/demo_ai_test_copilot_claude_2/copilot-gpt55-caveman-wenyan-ultra-reasoning/engine/tests/testHelpers.ts)
+
+Created [](file:///Users/owner/Development/personal/demo_ai_test_copilot_claude_2/copilot-gpt55-caveman-wenyan-ultra-reasoning/engine/tests/random.test.ts)
+
+Created [](file:///Users/owner/Development/personal/demo_ai_test_copilot_claude_2/copilot-gpt55-caveman-wenyan-ultra-reasoning/engine/tests/minimax.test.ts)
+
+Created [](file:///Users/owner/Development/personal/demo_ai_test_copilot_claude_2/copilot-gpt55-caveman-wenyan-ultra-reasoning/engine/tests/alphaBeta.test.ts)
+
+前三測落。續補 MCTS、iterative、heuristic、engine 完局測。
+
+Created [](file:///Users/owner/Development/personal/demo_ai_test_copilot_claude_2/copilot-gpt55-caveman-wenyan-ultra-reasoning/engine/tests/mcts.test.ts)
+
+Created [](file:///Users/owner/Development/personal/demo_ai_test_copilot_claude_2/copilot-gpt55-caveman-wenyan-ultra-reasoning/engine/tests/iterativeDeepening.test.ts)
+
+Created [](file:///Users/owner/Development/personal/demo_ai_test_copilot_claude_2/copilot-gpt55-caveman-wenyan-ultra-reasoning/engine/tests/heuristic.test.ts)
+
+Created [](file:///Users/owner/Development/personal/demo_ai_test_copilot_claude_2/copilot-gpt55-caveman-wenyan-ultra-reasoning/engine/tests/game.test.ts)
+
+測試骨架成。今造 React UI：棋盤拖放、選子高亮、AI 對弈 controls、history sidebar。
+
+Starting: *Build React UI* (5/6)
+
+UI 入檔三件：entry、App、CSS。棋盤尺寸用 aspect-ratio 鎖住，拖放不改布局。
+
+Created [](file:///Users/owner/Development/personal/demo_ai_test_copilot_claude_2/copilot-gpt55-caveman-wenyan-ultra-reasoning/ui/src/main.tsx)
+
+Created [](file:///Users/owner/Development/personal/demo_ai_test_copilot_claude_2/copilot-gpt55-caveman-wenyan-ultra-reasoning/ui/src/App.tsx)
+
+Created [](file:///Users/owner/Development/personal/demo_ai_test_copilot_claude_2/copilot-gpt55-caveman-wenyan-ultra-reasoning/ui/src/styles.css)
+
+UI 完。今裝依賴再跑 test/build；若 TS 或規則露齒，修到綠。
+
+Starting: *Verify scripts* (6/6)
+
+依賴未裝。執 `npm install`，使 Vitest/Vite/React 可用。
+
+Ran terminal command:  npm install
+
+依賴成，無 audit 漏洞。跑測試與 type/build，先看破點。
+
+Ran terminal command:  npm test
+
+Ran terminal command:  npm run build
+
+破點二：Vitest 被 Vite root 拉進 ui，CSS side-effect 缺 Vite env 型別。改 config 與 env 宣告。
+
+Generating patch (16 lines) in [](file:///Users/owner/Development/personal/demo_ai_test_copilot_claude_2/copilot-gpt55-caveman-wenyan-ultra-reasoning/vite.config.ts), [](file:///Users/owner/Development/personal/demo_ai_test_copilot_claude_2/copilot-gpt55-caveman-wenyan-ultra-reasoning/ui/src/vite-env.d.ts)
+
+
+```
+
+```
+
+```
+
+```
+配置修。重跑 test/build，看真邏輯錯。
+
+Ran terminal command:  npm test
+
+Ran terminal command:  npm run build
+
+測試 7 檔全綠，build 成。tournament 已由 `tsc` 編過；全賽含 MCTS 每步 1000 模擬，實跑會耗久，先不燒完整 round-robin。啟 dev server 供試玩。
+
+Ran terminal command:  npm run dev
+
+Dev server 活於 `http://localhost:5174/`。最後取 diagnostics 與狀態摘要，免漏 TS 問題。
+
+Ran terminal command:  git status --short
+
+Checked , no problems found
+
+Diagnostics 淨，test/build 綠。workspace 為新未追蹤專案，無既有檔被覆。
+
+Completed: *Verify scripts* (6/6)
+
+成。
+
+造：
+game.ts、types.ts、六策於 strategies、round-robin 於 tournament.ts。  
+測：一策一檔於 tests，另有 full game engine test。  
+UI：React/Vite 於 App.tsx、styles.css。  
+scripts：見 package.json。
+
+驗：
+`npm test` 綠：7 files / 8 tests passed。  
+`npm run build` 綠。  
+VS Code diagnostics：no errors。  
+`tournament` 已 type-check；未實跑全賽，因 MCTS 每步 1000 simulations，完整 round-robin 會久。
+
+Dev server 已起：
+`http://localhost:5174/`
+
+Made changes.
+
+<GPT-5.5 • 116.2 credits • 42.4k tokens>

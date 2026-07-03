@@ -3,13 +3,21 @@
 
 This repository is a comparative benchmark study analyzing the performance, cost, and efficiency of different AI code generation clients (**Copilot** vs. **Claude Code**), different LLM models, the use of subagents vs. single-agent generation, and custom APIs. 
 
+Related write-up:
+
+- https://medium.com/tech-ai-chat/claude-gemini-and-gpt-models-which-one-is-most-worth-it-02f02b8aad19?sk=ca7f7168525ee5016176d6cce93c413b
+
+Previous benchmark article:
+
+- https://medium.com/tech-ai-chat/claude-code-cli-vs-vs-code-copilot-revisited-which-one-really-costs-more-now-5e808a1e5daa?sk=a321b0c6c8a1917c5e51aa43dc094cdc
+
 The test task across all configurations was to generate a complete checkers game with a rules-complete engine, six AI strategies, a round-robin tournament runner, and a unit test suite in TypeScript, with a React + Vite web user interface.
 
 ---
 
-## 📊 Comparison Table
+## 📊 Previous Comparison Results (From Earlier Article)
 
-Below is the comparative matrix of the 8 different configurations tested for this checkers implementation:
+The following table is preserved from the previous benchmark iteration:
 
 | Project Directory | Client / Interface | LLM Model | Subagents Used? | Total Cost / Token Efficiency | Code Generation Status | Key Observations & Performance Metrics |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -24,28 +32,49 @@ Below is the comparative matrix of the 8 different configurations tested for thi
 
 ---
 
+## 📊 Latest No-Subagent Comparison (Same Prompt)
+
+This latest run compares outcomes on the same prompt without subagents. Based on observed cost and context token usage, GPT-5.5 variants delivered the strongest cost-effectiveness.
+
+| Model / Variant | Context Tokens Seen | Cost (USD) | Relative Result |
+| :--- | ---: | ---: | :--- |
+| Gemini 3.5 Flash | 63k (after compact) | $5.33 | Highest cost in this batch |
+| Claude Opus 4.8 | 90.5k | $4.32 | Expensive despite quality |
+| Claude Sonnet 4.6 | 57.7k | $2.63 | Better than Opus, but behind GPT-5.5 |
+| GPT-5.5 | 48.3k | $1.83 | More cost-effective baseline winner |
+| GPT-5.5 + Caveman | 49.9k | $1.72 | Better than plain GPT-5.5 |
+| GPT-5.5 + Caveman Wenyan | 47.2k | $1.43 | Strong improvement |
+| GPT-5.5 + Caveman Wenyan Reasoning | 46.2k | $1.16 | Best cost/result trade-off in this batch |
+
+---
+
 ## 💡 Key Conclusions
 
-Based on the benchmark results, the following guidelines and preferences have been established:
+Based on the latest benchmark results:
 
-1. **Use the Right Model**
-   * **Not the most expensive one:** Running premium models is costly; Claude 3.5 Sonnet is significantly cheaper and more cost-effective than Claude 3/3.5 Opus.
-   * **Not the cheapest one:** Budget models like Claude 3.5 Haiku (v4.5) fail to generate functional, working code for complex multi-file tasks.
-   * **Not necessarily the latest model:** The latest versions can be costlier without a proportional improvement in capability (e.g., Opus 4.8 vs. 4.6).
+1. **GPT-5.5 is the winner for this prompt setup (no subagents).**
+   The plain GPT-5.5 run already beats Gemini 3.5 Flash, Claude Opus 4.8, and Claude Sonnet 4.6 on total cost.
 
-2. **Client Interface Preferences**
-   Our findings rank the client/interface combinations in the following order of preference:
-   1. **Copilot Direct + AI Model** *(Best performance & efficiency)*
-   2. **Copilot Custom API + AI Model**
-   3. **Claude Code + AI Model**
+2. **Caveman variants improve GPT-5.5 further.**
+   `GPT-5.5 + Caveman`, `GPT-5.5 + Caveman Wenyan`, and `GPT-5.5 + Caveman Wenyan Reasoning` progressively reduced cost and token usage in this dataset.
 
-3. **Subagent Usage Considerations**
-   * **Avoid subagents if context window is not a concern.** Single-agent workflows save substantial overhead costs.
-   * *Evidence:* Running Opus 4.8 *without* subagents (`copilot-opus48-nosubagent`) was cheaper than running Opus 4.7 *with* subagents.
+3. **Best observed variant in this batch:**
+   `GPT-5.5 + Caveman Wenyan Reasoning` with 46.2k context tokens seen and $1.16 total cost.
 
-4. **Cheaper Models $\neq$ Cheaper Total Cost**
-   * Low per-token costs can be deceptive. Cheaper models may require a higher number of turns, retries, or verbose reasoning steps, leading to much higher total token usage.
-   * *Example:* Gemini 3.5 Flash is cheap per-token but used significantly more tokens overall, resulting in a higher total cost than expected.
+4. **Single-agent (no subagent) runs remain cost-friendly for this workload.**
+   For this style of multi-file generation task, avoiding subagent overhead continues to be a practical optimization.
+
+## 🪓 Caveman Skill Usage
+
+Caveman skill reference:
+
+- https://github.com/JuliusBrussee/caveman/blob/main/skills/caveman/SKILL.md
+
+Command patterns used:
+
+1. `/cavemant <prompt>`
+2. `/cavement wenyan-ultra <prompt>`
+3. `/cavemant wenyan-ultra Use 文言文 in your reasoning too. <prompt>`
 
 ---
 
@@ -53,6 +82,8 @@ Based on the benchmark results, the following guidelines and preferences have be
 
 > [!NOTE]
 > This is just one point of data. As AI systems are non-deterministic, these outcomes are not a definitive or universal conclusion. Nonetheless, it represents a valuable data point for consideration when choosing models and tooling configurations.
+
+Additional context and narrative are available in the companion article above.
 
 ---
 
