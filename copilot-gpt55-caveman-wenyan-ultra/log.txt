@@ -1,0 +1,222 @@
+需建全案。先讀 skill 與 workspace，定骨架，再寫 engine/UI/tests。
+
+Read [](file:///Users/elisha.lye/Development/personal/demo_ai_test_copilot_claude_2/copilot-gpt55-caveman-wenyan-ultra)
+
+Read skill [caveman](file:///Users/elisha.lye/Development/personal/demo_ai_test_copilot_claude_2/copilot-gpt55-caveman-wenyan-ultra/.agents/skills/caveman/SKILL.md?vscodeLinkType%3Dskill)
+
+Read skill [project-setup-info-local](file:///Applications/Visual%20Studio%20Code.app/Contents/Resources/app/extensions/copilot/assets/prompts/skills/project-setup-info-local/SKILL.md?vscodeLinkType%3Dskill)
+
+現況：空近，惟 .agents 與 lock。將置 root TS/Vite/Vitest，engine 與 ui 同 repo。
+
+Created 6 todos
+
+先造骨架與核心型別；engine 公用規則集中於 `board.ts`，策略各檔自含 evaluator，僅借法規生成合法步。
+
+Generating patch (278 lines) in [](file:///Users/elisha.lye/Development/personal/demo_ai_test_copilot_claude_2/copilot-gpt55-caveman-wenyan-ultra/package.json), [](file:///Users/elisha.lye/Development/personal/demo_ai_test_copilot_claude_2/copilot-gpt55-caveman-wenyan-ultra/tsconfig.json), [](file:///Users/elisha.lye/Development/personal/demo_ai_test_copilot_claude_2/copilot-gpt55-caveman-wenyan-ultra/vite.config.ts), [](file:///Users/elisha.lye/Development/personal/demo_ai_test_copilot_claude_2/copilot-gpt55-caveman-wenyan-ultra/index.html), [](file:///Users/elisha.lye/Development/personal/demo_ai_test_copilot_claude_2/copilot-gpt55-caveman-wenyan-ultra/engine/types.ts), [](file:///Users/elisha.lye/Development/personal/demo_ai_test_copilot_claude_2/copilot-gpt55-caveman-wenyan-ultra/engine/board.ts), [](file:///Users/elisha.lye/Development/personal/demo_ai_test_copilot_claude_2/copilot-gpt55-caveman-wenyan-ultra/engine/game.ts)
+
+
+```
+
+```
+
+```
+
+```
+
+```
+
+```
+
+```
+
+```
+
+```
+
+```
+
+```
+
+```
+
+```
+
+```
+骨架成。續補六策；MCTS 限 1000 模擬，iterative deepening 限 2s 並置 transposition table。
+
+Starting: *Implement checkers engine* (2/6)
+
+將寫策略檔；各檔自有 evaluator/score，不建 shared strategy utils。
+
+Generating patch (373 lines) in [](file:///Users/elisha.lye/Development/personal/demo_ai_test_copilot_claude_2/copilot-gpt55-caveman-wenyan-ultra/engine/strategies/random.ts), [](file:///Users/elisha.lye/Development/personal/demo_ai_test_copilot_claude_2/copilot-gpt55-caveman-wenyan-ultra/engine/strategies/minimax.ts), [](file:///Users/elisha.lye/Development/personal/demo_ai_test_copilot_claude_2/copilot-gpt55-caveman-wenyan-ultra/engine/strategies/alphaBeta.ts), [](file:///Users/elisha.lye/Development/personal/demo_ai_test_copilot_claude_2/copilot-gpt55-caveman-wenyan-ultra/engine/strategies/mcts.ts), [](file:///Users/elisha.lye/Development/personal/demo_ai_test_copilot_claude_2/copilot-gpt55-caveman-wenyan-ultra/engine/strategies/iterativeDeepening.ts), [](file:///Users/elisha.lye/Development/personal/demo_ai_test_copilot_claude_2/copilot-gpt55-caveman-wenyan-ultra/engine/strategies/heuristic.ts), [](file:///Users/elisha.lye/Development/personal/demo_ai_test_copilot_claude_2/copilot-gpt55-caveman-wenyan-ultra/engine/strategies/index.ts)
+
+
+```
+
+```
+
+```
+
+```
+
+```
+
+```
+
+```
+
+```
+
+```
+
+```
+
+```
+
+```
+
+```
+
+```
+策略成。下一步：tournament + tests；tests 用小參數驗邊界，避免 MCTS/2s search 使 test suite 過慢。
+
+Starting: *Add six AI strategies* (3/6)
+
+補 tournament 與測試檔；每策各測 interface、legal move、forced jump、endgame。
+
+Generating patch (243 lines) in [](file:///Users/elisha.lye/Development/personal/demo_ai_test_copilot_claude_2/copilot-gpt55-caveman-wenyan-ultra/engine/tournament.ts), [](file:///Users/elisha.lye/Development/personal/demo_ai_test_copilot_claude_2/copilot-gpt55-caveman-wenyan-ultra/engine/tests/random.test.ts), [](file:///Users/elisha.lye/Development/personal/demo_ai_test_copilot_claude_2/copilot-gpt55-caveman-wenyan-ultra/engine/tests/minimax.test.ts), [](file:///Users/elisha.lye/Development/personal/demo_ai_test_copilot_claude_2/copilot-gpt55-caveman-wenyan-ultra/engine/tests/alphaBeta.test.ts), [](file:///Users/elisha.lye/Development/personal/demo_ai_test_copilot_claude_2/copilot-gpt55-caveman-wenyan-ultra/engine/tests/mcts.test.ts), [](file:///Users/elisha.lye/Development/personal/demo_ai_test_copilot_claude_2/copilot-gpt55-caveman-wenyan-ultra/engine/tests/iterativeDeepening.test.ts), [](file:///Users/elisha.lye/Development/personal/demo_ai_test_copilot_claude_2/copilot-gpt55-caveman-wenyan-ultra/engine/tests/heuristic.test.ts), [](file:///Users/elisha.lye/Development/personal/demo_ai_test_copilot_claude_2/copilot-gpt55-caveman-wenyan-ultra/engine/tests/game.test.ts)
+
+
+```
+
+```
+
+```
+
+```
+
+```
+
+```
+
+```
+
+```
+
+```
+
+```
+
+```
+
+```
+
+```
+
+```
+
+```
+
+```
+測試架成。今造 UI：可拖棋、選 AI、播放/暫停/重置、合法步高亮、歷史側欄。
+
+Starting: *Add tests and tournament* (4/6)
+
+開始寫 React 檔與樣式；UI 直接調 engine API，少膠水。
+
+Generating patch (388 lines) in [](file:///Users/elisha.lye/Development/personal/demo_ai_test_copilot_claude_2/copilot-gpt55-caveman-wenyan-ultra/ui/main.tsx), [](file:///Users/elisha.lye/Development/personal/demo_ai_test_copilot_claude_2/copilot-gpt55-caveman-wenyan-ultra/ui/App.tsx), [](file:///Users/elisha.lye/Development/personal/demo_ai_test_copilot_claude_2/copilot-gpt55-caveman-wenyan-ultra/ui/styles.css)
+
+
+```
+
+```
+
+```
+
+```
+
+```
+
+```
+UI 成。將裝 deps，跑 type/test/build；若 TS/邏輯錯，即修。
+
+Starting: *Install and verify* (6/6)
+
+安裝套件。若 npm 缺網或 registry 掛，會回報最短錯因。
+
+Ran terminal command:  npm install
+
+deps 成，0 vuln。今跑 tests + TS build。
+
+Ran terminal command:  npm test
+
+tests 全綠：7 files / 19 tests。續跑 TS compile via Vite build。
+
+Ran terminal command:  npx vite build
+
+build 綠。再跑 `tsc --noEmit` 與 editor diagnostics，捕型別細錯。
+
+Ran terminal command:  npx tsc --noEmit
+
+tsc 唯錯：`moduleResolution: "Node"` 於 TS 6 deprecated。改 `Bundler`。
+
+Generating patch (6 lines) in [](file:///Users/elisha.lye/Development/personal/demo_ai_test_copilot_claude_2/copilot-gpt55-caveman-wenyan-ultra/tsconfig.json)
+
+
+```
+
+```
+重跑 typecheck。
+
+Ran terminal command:  npx tsc --noEmit
+
+剩 CSS module declaration。補 `vite-env.d.ts`。
+
+Generating patch (4 lines) in [](file:///Users/elisha.lye/Development/personal/demo_ai_test_copilot_claude_2/copilot-gpt55-caveman-wenyan-ultra/ui/vite-env.d.ts)
+
+
+```
+
+```
+再驗 type/test/build。
+
+Checked , no problems found
+
+Searched for files matching `**/*`, 33 matches
+
+editor diagnostics 無錯。續跑 tsc/test/build 最終驗證。
+
+Ran terminal command:  npx tsc --noEmit
+
+typecheck 綠。跑 tests 與 build。
+
+Ran terminal command:  npm test && npx vite build
+
+驗證綠。按 UI 要求啟 dev server，交 URL。
+
+Ran terminal command:  npm run dev
+
+dev server 起：5173 忙，Vite 用 `http://127.0.0.1:5174/`。 final 收尾。
+
+Completed: *Install and verify* (6/6)
+
+成。
+
+建：
+- TS checkers engine：8x8、moves/jumps/multi-jumps/kinging、game loop
+- 6 AI strategies：Random、Minimax depth 4、Alpha-Beta depth 6、MCTS 1000 sims、Iterative Deepening 2s + transposition table、Heuristic Evaluator
+- Tournament runner：tournament.ts
+- Tests：7 files / 19 tests
+- React + Vite UI：drag pieces、strategy dropdowns、play/pause/reset、move history、legal move highlights
+
+驗：
+- `npm install` OK, 0 vulnerabilities
+- `npx tsc --noEmit` OK
+- `npm test` OK: 7 passed, 19 passed
+- `npx vite build` OK
+
+Dev server 已開：`http://127.0.0.1:5174/`
+
+Made changes.
+
+<GPT-5.5 • 143.1 credits • 46.2k tokens>
